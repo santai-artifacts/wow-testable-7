@@ -1,0 +1,69 @@
+[2026-07-14T16:09:42.806Z] === AGENT-DAEMON STARTED === | {
+  "pid": 96,
+  "session_id": "40bcd3168712",
+  "user_id": "lgpHMcv7ecWoeDirF0x0gmwIUGACmBVW",
+  "socket": "/tmp/agent-daemon-0aa83e8c-3497-4419-9008-ff6a30012925.sock"
+}
+[2026-07-14T16:09:42.821Z] Starting SDK query loop
+[2026-07-14T16:09:43.178Z] 🎧 daemon listening | {
+  "socket": "/tmp/agent-daemon-0aa83e8c-3497-4419-9008-ff6a30012925.sock"
+}
+[2026-07-14T16:09:43.229Z] client attached (pid 96)
+[2026-07-14T16:11:58.638Z] transcript append → DB: 3 entries: queue-operation×2, user×1
+[2026-07-14T16:11:58.916Z] transcript append OK: 3 entries: queue-operation×2, user×1
+[2026-07-14T16:12:00.215Z] transcript append → DB: 1 entry: ai-title×1
+[2026-07-14T16:12:00.310Z] transcript append OK: 1 entry: ai-title×1
+[2026-07-14T16:12:06.372Z] client detached (daemon still running)
+[2026-07-14T16:15:41.275Z] 🤖 Assistant response | {
+  "messageNum": 269
+}
+[2026-07-14T16:15:41.276Z] 🤖 Assistant response | {
+  "messageNum": 273
+}
+[2026-07-14T16:15:41.853Z] 🤖 Assistant response | {
+  "messageNum": 294
+}
+[2026-07-14T16:15:41.965Z] 📨 User message received | {
+  "messageNum": 298
+}
+[2026-07-14T16:15:41.995Z] transcript append → DB: 4 entries: assistant×3, user×1
+[2026-07-14T16:15:42.105Z] transcript append OK: 4 entries: assistant×3, user×1
+[2026-07-14T16:15:42.105Z] transcript append → DB: 2 entries: last-prompt×1, ai-title×1
+[2026-07-14T16:15:42.189Z] transcript append OK: 2 entries: last-prompt×1, ai-title×1
+[2026-07-14T16:15:45.633Z] 🤖 Assistant response | {
+  "messageNum": 304
+}
+[2026-07-14T16:18:20.353Z] client attached (pid 96)
+[2026-07-14T16:18:40.232Z] 🤖 Assistant response | {
+  "messageNum": 5365
+}
+[2026-07-14T16:18:40.276Z] 📨 User message received | {
+  "messageNum": 5369
+}
+[2026-07-14T16:18:40.356Z] transcript append → DB: 3 entries: assistant×2, user×1
+[2026-07-14T16:18:40.465Z] transcript append OK: 3 entries: assistant×2, user×1
+[2026-07-14T16:18:40.465Z] transcript append → DB: 2 entries: last-prompt×1, ai-title×1
+[2026-07-14T16:18:40.546Z] transcript append OK: 2 entries: last-prompt×1, ai-title×1
+[2026-07-14T16:18:48.197Z] 🤖 Assistant response | {
+  "messageNum": 5390
+}
+[2026-07-14T16:18:50.052Z] 🤖 Assistant response | {
+  "messageNum": 5437
+}
+[2026-07-14T16:18:50.080Z] 📨 User message received | {
+  "messageNum": 5441
+}
+[2026-07-14T16:18:50.170Z] transcript append → DB: 3 entries: assistant×2, user×1
+[2026-07-14T16:18:50.257Z] transcript append OK: 3 entries: assistant×2, user×1
+[2026-07-14T16:18:52.465Z] 🤖 Assistant response | {
+  "messageNum": 5484
+}
+[2026-07-14T16:18:52.487Z] 📨 User message received | {
+  "messageNum": 5488
+}
+[2026-07-14T16:18:52.572Z] transcript append → DB: 2 entries: assistant×1, user×1
+[2026-07-14T16:18:52.678Z] transcript append OK: 2 entries: assistant×1, user×1
+[2026-07-14T16:18:54.574Z] 🔍 Starting workspace verification
+[2026-07-14T16:18:54.575Z] Found 0 tool uses for verification
+[2026-07-14T16:19:47.753Z] 🔌 new client attached, superseding prior
+[2026-07-14T16:19:47.754Z] client attached (pid 96)

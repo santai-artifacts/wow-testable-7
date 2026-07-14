@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mount Olympus — Realm of the Gods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Cinzel+Decorative:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* ─── Reset & Tokens ──────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold:        #d4af37;
+  --gold-lt:     #f5e27a;
+  --gold-dk:     #9a7a1a;
+  --marble:      #f5f0e8;
+  --marble-dk:   #ddd5c0;
+  --text:        #2a1a0a;
+  --text-muted:  #5a4535;
+  --purple:      #9333ea;
+  --purple-dk:   #6b21a8;
+  --purple-deep: #3b0764;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'EB Garamond', Georgia, serif;
+  background: var(--marble);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ─── Hero ────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(180deg,
+    #05080f   0%,
+    #0c1830  18%,
+    #1b3a72  45%,
+    #3f6fb8  68%,
+    #8ab4e0  82%,
+    #c8dff5  92%,
+    #e8f2fc 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Stars */
+.stars { position: absolute; inset: 0 0 45% 0; pointer-events: none; }
+.star {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle var(--dur, 2s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes twinkle {
+  from { opacity: .25; transform: scale(.7); }
+  to   { opacity: 1;   transform: scale(1.3); }
+}
+
+/* Mountain SVG */
+.mountain-wrap {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 55%;
+  pointer-events: none;
+}
+
+/* Clouds */
+.cloud-layer { position: absolute; bottom: 0; left: 0; right: 0; height: 65%; pointer-events: none; overflow: hidden; }
+.cloud {
+  position: absolute;
+  background: #fff;
+  border-radius: 999px;
+  animation: drift var(--dur, 60s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  opacity: var(--op, .85);
+}
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+@keyframes drift {
+  from { transform: translateX(calc(-100% - 300px)); }
+  to   { transform: translateX(calc(100vw + 300px)); }
+}
+
+/* Hero text */
+.hero-body {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2rem;
+  user-select: none;
+}
+.hero-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(.65rem, 1.5vw, .85rem);
+  letter-spacing: .45em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  margin-bottom: 1rem;
+}
+.hero-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.05;
+  text-shadow: 0 0 80px rgba(212,175,55,.55), 0 6px 30px rgba(0,0,0,.5);
+  margin-bottom: .4rem;
+}
+.hero-subtitle {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(.9rem, 2.2vw, 1.35rem);
+  color: var(--gold-lt);
+  letter-spacing: .18em;
+  margin-bottom: 2.5rem;
+}
+.hero-rule {
+  width: 220px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 2rem;
+}
+.hero-desc {
+  font-size: clamp(.95rem, 1.8vw, 1.2rem);
+  color: rgba(255,255,255,.82);
+  max-width: 560px;
+  line-height: 1.85;
+  font-style: italic;
+}
+
+/* Scroll nudge */
+.scroll-nudge {
+  position: absolute;
+  bottom: 2.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  color: rgba(255,255,255,.45);
+  font-family: 'Cinzel', serif;
+  font-size: .65rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  animation: nudgeBob 2.2s ease-in-out infinite;
+  cursor: pointer;
+}
+.scroll-nudge::after {
+  content: '';
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(255,255,255,.45), transparent);
+}
+@keyframes nudgeBob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(7px); }
+}
+
+/* Lightning overlay */
+.lightning {
+  position: fixed; inset: 0;
+  background: rgba(255,255,240,.18);
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity .05s;
+}
+.lightning.flash { animation: bolt .28s ease-out forwards; }
+@keyframes bolt {
+  0%   { opacity: .9; }
+  15%  { opacity: 0; }
+  30%  { opacity: .55; }
+  50%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* ─── Nav ─────────────────────────────────────────────── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(14, 8, 3, .93);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(212,175,55,.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding: .9rem 1.5rem;
+}
+nav a {
+  font-family: 'Cinzel', serif;
+  font-size: .72rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  text-decoration: none;
+  transition: color .2s;
+}
+nav a:hover { color: #fff; }
+.nav-ornament { color: rgba(212,175,55,.3); font-size: .6rem; }
+
+/* ─── Section commons ─────────────────────────────────── */
+.section-label {
+  font-family: 'Cinzel', serif;
+  font-size: .72rem;
+  letter-spacing: .42em;
+  text-transform: uppercase;
+  color: var(--gold-dk);
+  margin-bottom: .75rem;
+}
+.section-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.9rem, 5vw, 3.4rem);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+.section-rule {
+  width: 110px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 1.5rem;
+}
+.section-intro {
+  font-size: clamp(.95rem, 1.8vw, 1.1rem);
+  color: var(--text-muted);
+  max-width: 580px;
+  margin: 0 auto;
+  line-height: 1.85;
+  font-style: italic;
+}
+.section-head { text-align: center; margin-bottom: 4rem; }
+
+/* ─── Olympians ───────────────────────────────────────── */
+.olympians {
+  background: linear-gradient(180deg, #deeaf8 0%, var(--marble) 7%);
+  padding: 6rem 2rem 8rem;
+}
+
+/* Greek key top trim */
+.greek-key {
+  width: 100%;
+  height: 8px;
+  background:
+    repeating-linear-gradient(90deg,
+      transparent       0px,
+      transparent       6px,
+      var(--gold-dk)    6px,
+      var(--gold-dk)    7px,
+      transparent       7px,
+      transparent       14px
+    );
+  opacity: .35;
+  margin-bottom: 2rem;
+}
+
+.gods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.75rem;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.god-card {
+  background: #fff;
+  border: 1px solid var(--marble-dk);
+  border-radius: 3px;
+  padding: 2.25rem 1.85rem 2rem;
+  position: relative;
+  transition: transform .28s ease, box-shadow .28s ease;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(28px);
+}
+.god-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity .5s ease, transform .5s ease, box-shadow .28s ease;
+}
+.god-card:hover {
+  transform: translateY(-7px) !important;
+  box-shadow: 0 22px 55px rgba(0,0,0,.11);
+}
+/* Gold top bar */
+.god-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-dk), var(--gold-lt), var(--gold-dk));
+}
+/* Subtle marble texture overlay */
+.god-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0px, transparent 18px,
+    rgba(0,0,0,.012) 18px, rgba(0,0,0,.012) 19px
+  );
+  pointer-events: none;
+}
+
+.card-num {
+  position: absolute;
+  top: 1rem; right: 1.4rem;
+  font-family: 'Cinzel', serif;
+  font-size: .62rem;
+  color: var(--marble-dk);
+  letter-spacing: .06em;
+}
+.card-icon {
+  font-size: 2.6rem;
+  line-height: 1;
+  margin-bottom: 1.1rem;
+  display: block;
+  transition: transform .3s ease;
+}
+.god-card:hover .card-icon { transform: scale(1.18) rotate(-3deg); }
+.card-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: .2rem;
+}
+.card-epithet {
+  font-family: 'Cinzel', serif;
+  font-size: .62rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold-dk);
+  margin-bottom: .9rem;
+}
+.card-rule {
+  width: 36px;
+  height: 1px;
+  background: var(--gold);
+  margin-bottom: .9rem;
+}
+.card-desc {
+  font-size: .92rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 1.1rem;
+}
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+.card-tag {
+  font-family: 'Cinzel', serif;
+  font-size: .58rem;
+  letter-spacing: .12em;
+  color: var(--gold-dk);
+  border: 1px solid rgba(154,122,26,.4);
+  padding: .18rem .55rem;
+  border-radius: 2px;
+}
+
+/* ─── Descent Divider ─────────────────────────────────── */
+.descent {
+  position: relative;
+  height: 180px;
+  background: linear-gradient(180deg, var(--marble) 0%, #0c0208 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.descent-label {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: .72rem;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.35);
+  line-height: 2.2;
+}
+.descent-label span {
+  display: block;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1rem;
+  letter-spacing: .2em;
+  color: rgba(147,51,234,.45);
+}
+/* Styx wave */
+.descent svg {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  width: 100%;
+}
+
+/* ─── Underworld ──────────────────────────────────────── */
+.underworld {
+  background: #07020c;
+  padding: 6rem 2rem 8rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.embers { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.ember {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: rise var(--dur, 7s) ease-in infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes rise {
+  0%   { transform: translateY(100vh) translateX(0px) scale(1); opacity: 0; }
+  8%   { opacity: .9; }
+  88%  { opacity: .5; }
+  100% { transform: translateY(-10vh) translateX(var(--drift, 80px)) scale(.15); opacity: 0; }
+}
+
+.uw-glow-a {
+  position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(107,33,168,.14) 0%, transparent 70%);
+  top: -150px; left: -200px;
+  animation: swell 5s ease-in-out infinite;
+}
+.uw-glow-b {
+  position: absolute;
+  width: 900px; height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(180,30,30,.08) 0%, transparent 70%);
+  bottom: -250px; right: -300px;
+  animation: swell 7s ease-in-out infinite reverse;
+}
+@keyframes swell {
+  0%, 100% { transform: scale(1);   opacity: .7; }
+  50%       { transform: scale(1.1); opacity: 1; }
+}
+
+.underworld .section-label { color: rgba(167, 100, 255, .85); }
+.underworld .section-title { color: #fff; }
+.underworld .section-rule  { background: linear-gradient(90deg, transparent, rgba(147,51,234,.7), transparent); }
+.underworld .section-intro { color: rgba(210,190,235,.75); }
+
+/* Hades card */
+.hades-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 3.5rem;
+  position: relative;
+  z-index: 2;
+}
+.hades-card {
+  background: linear-gradient(135deg, #0e0418 0%, #190630 50%, #0b0214 100%);
+  border: 1px solid rgba(147,51,234,.4);
+  border-radius: 5px;
+  padding: 3.5rem 2.75rem;
+  max-width: 720px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 100px rgba(107,33,168,.18),
+    0 0 300px rgba(107,33,168,.08),
+    inset 0 0 80px rgba(0,0,0,.55);
+}
+/* Animated top glow bar */
+.hades-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--purple-dk) 30%, var(--purple) 50%, var(--purple-dk) 70%, transparent 100%);
+  box-shadow: 0 0 18px rgba(147,51,234,.9);
+  animation: barPulse 3s ease-in-out infinite;
+}
+@keyframes barPulse {
+  0%, 100% { opacity: .8; }
+  50%       { opacity: 1; box-shadow: 0 0 30px rgba(147,51,234,1); }
+}
+
+/* Corner brackets */
+.hades-card::before { content: ''; position: absolute; top: 14px;  left: 14px;  width: 55px; height: 55px; border: 1px solid rgba(147,51,234,.4); border-right: none; border-bottom: none; }
+.hades-card::after  { content: ''; position: absolute; bottom: 14px; right: 14px; width: 55px; height: 55px; border: 1px solid rgba(147,51,234,.4); border-left: none;  border-top: none; }
+
+.hades-inner { position: relative; z-index: 2; text-align: center; }
+
+/* Hades helm SVG symbol */
+.hades-helm {
+  display: block;
+  margin: 0 auto 1.75rem;
+  filter: drop-shadow(0 0 18px rgba(147,51,234,.7));
+  animation: helmGlow 3.5s ease-in-out infinite;
+}
+@keyframes helmGlow {
+  0%, 100% { filter: drop-shadow(0 0 14px rgba(147,51,234,.6)); }
+  50%       { filter: drop-shadow(0 0 32px rgba(147,51,234,1.0)); }
+}
+
+.hades-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(2.6rem, 7vw, 4.5rem);
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: .06em;
+  text-shadow: 0 0 50px rgba(147,51,234,.5);
+  margin-bottom: .3rem;
+}
+.hades-epithet {
+  font-family: 'Cinzel', serif;
+  font-size: .72rem;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: rgba(167,100,255,.9);
+  margin-bottom: 2rem;
+}
+.hades-rule {
+  width: 220px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(147,51,234,.6), transparent);
+  margin: 0 auto 2rem;
+}
+.hades-desc {
+  font-size: clamp(.95rem, 1.7vw, 1.1rem);
+  color: rgba(225,205,245,.82);
+  line-height: 1.95;
+  font-style: italic;
+  max-width: 520px;
+  margin: 0 auto 2rem;
+}
+.hades-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+.hades-tag {
+  font-family: 'Cinzel', serif;
+  font-size: .65rem;
+  letter-spacing: .16em;
+  color: rgba(167,100,255,.9);
+  border: 1px solid rgba(107,33,168,.5);
+  padding: .3rem .85rem;
+  border-radius: 2px;
+  background: rgba(107,33,168,.1);
+  transition: background .2s;
+}
+.hades-tag:hover { background: rgba(107,33,168,.25); }
+
+/* Rivers */
+.rivers {
+  border-top: 1px solid rgba(107,33,168,.2);
+  padding-top: 2rem;
+}
+.rivers-title {
+  font-family: 'Cinzel', serif;
+  font-size: .65rem;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: rgba(147,51,234,.55);
+  margin-bottom: 1.25rem;
+}
+.rivers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: .85rem;
+}
+.river { text-align: left; }
+.river-name {
+  font-family: 'Cinzel', serif;
+  font-size: .8rem;
+  color: rgba(210,185,240,.9);
+  margin-bottom: .15rem;
+}
+.river-meaning {
+  font-size: .78rem;
+  color: rgba(150,125,185,.65);
+  font-style: italic;
+}
+
+/* ─── Footer ──────────────────────────────────────────── */
+footer {
+  background: #040008;
+  border-top: 1px solid rgba(107,33,168,.18);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+.footer-ornament {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1rem;
+  color: rgba(147,51,234,.25);
+  letter-spacing: .2em;
+  margin-bottom: .75rem;
+}
+.footer-text {
+  font-family: 'Cinzel', serif;
+  font-size: .65rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: rgba(140,115,175,.35);
+}
+
+/* ─── Responsive ──────────────────────────────────────── */
+@media (max-width: 620px) {
+  nav { gap: 1.25rem; }
+  nav a { font-size: .65rem; letter-spacing: .18em; }
+  .nav-ornament { display: none; }
+  .gods-grid { grid-template-columns: 1fr; }
+  .hades-card { padding: 2.5rem 1.5rem; }
+  .rivers-grid { grid-template-columns: 1fr 1fr; }
+  .hades-card::before, .hades-card::after { width: 35px; height: 35px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .star, .cloud, .ember, .hades-helm, .hades-bar, .uw-glow-a, .uw-glow-b,
+  .nudgeBob, .swell { animation: none !important; }
+  .god-card { opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="lightning" id="lightning"></div>
+
+<!-- ═══════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section class="hero" id="top">
+  <div class="stars" id="stars"></div>
+
+  <svg class="mountain-wrap" viewBox="0 0 1440 480" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- far range -->
+    <path d="M0,480 L0,360 L160,210 L290,330 L420,190 L540,310 L660,170 L750,270 L840,140 L950,250 L1060,180 L1170,290 L1280,200 L1380,280 L1440,240 L1440,480Z" fill="rgba(255,255,255,.06)"/>
+    <!-- mid range -->
+    <path d="M0,480 L0,400 L130,290 L260,380 L400,250 L510,360 L620,220 L700,300 L800,180 L900,280 L1000,200 L1100,310 L1210,230 L1320,340 L1440,270 L1440,480Z" fill="rgba(255,255,255,.1)"/>
+    <!-- Olympus massif -->
+    <path d="M480,480 L560,310 L620,270 L680,200 L720,110 L760,200 L820,260 L890,330 L980,480Z" fill="rgba(255,255,255,.16)"/>
+    <!-- snow cap -->
+    <path d="M700,130 L720,110 L740,130 L735,140 L720,120 L705,140Z" fill="rgba(255,255,255,.75)"/>
+    <!-- cloud band -->
+    <path d="M0,480 L0,420 C180,390 360,430 540,400 C720,370 900,410 1080,390 C1260,370 1350,400 1440,395 L1440,480Z" fill="rgba(255,255,255,.08)"/>
+  </svg>
+
+  <div class="cloud-layer" id="cloudLayer"></div>
+
+  <div class="hero-body">
+    <p class="hero-eyebrow">The Ancient Seat of the Eternal</p>
+    <h1 class="hero-title">Mount Olympus</h1>
+    <p class="hero-subtitle">Where Heaven Meets Earth</p>
+    <div class="hero-rule"></div>
+    <p class="hero-desc">
+      From the mist-crowned summit where no wind stirs and no rain falls,
+      the immortal gods gaze down upon the mortal world — sovereign,
+      eternal, and magnificent beyond reckoning.
+    </p>
+  </div>
+
+  <div class="scroll-nudge" onclick="document.getElementById('olympians').scrollIntoView({behavior:'smooth'})">
+    Descend
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     NAV
+═══════════════════════════════════════════ -->
+<nav>
+  <a href="#olympians">The Twelve</a>
+  <span class="nav-ornament">✦</span>
+  <a href="#underworld">The Underworld</a>
+  <span class="nav-ornament">✦</span>
+  <a href="#top">Olympus</a>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     OLYMPIANS
+═══════════════════════════════════════════ -->
+<section class="olympians" id="olympians">
+  <div class="greek-key"></div>
+
+  <div class="section-head">
+    <p class="section-label">Residing upon the Sacred Peak</p>
+    <h2 class="section-title">The Twelve Olympians</h2>
+    <div class="section-rule"></div>
+    <p class="section-intro">
+      Twelve immortals claimed the thrones of Olympus when the cosmos was
+      divided. Each sovereign over their domain, they shaped the fates of
+      gods and mortals with a word, a glance, a whispered decree.
+    </p>
+  </div>
+
+  <div class="gods-grid" id="godsGrid"></div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     DESCENT DIVIDER
+═══════════════════════════════════════════ -->
+<div class="descent">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" height="80" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 C240,15 480,65 720,40 C960,15 1200,65 1440,40 L1440,80 L0,80Z" fill="rgba(107,33,168,.22)"/>
+    <path d="M0,55 C360,30 720,70 1080,50 C1260,40 1380,55 1440,58 L1440,80 L0,80Z" fill="rgba(107,33,168,.12)"/>
+  </svg>
+  <div class="descent-label">
+    Beyond the gates of the living
+    <span>↓ &nbsp; The River Styx Awaits &nbsp; ↓</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     UNDERWORLD
+═══════════════════════════════════════════ -->
+<section class="underworld" id="underworld">
+  <div class="embers" id="embers"></div>
+  <div class="uw-glow-a"></div>
+  <div class="uw-glow-b"></div>
+
+  <div class="section-head" style="position:relative;z-index:2;">
+    <p class="section-label">Beyond the Veil of the Living</p>
+    <h2 class="section-title">The Underworld</h2>
+    <div class="section-rule"></div>
+    <p class="section-intro">
+      Neither Olympus nor earth, but a kingdom entire unto itself —
+      vast, silent, and absolute. Here even the gods tread carefully,
+      and no soul that passes the final threshold may return unchanged.
+    </p>
+  </div>
+
+  <div class="hades-wrap">
+    <div class="hades-card">
+      <div class="hades-bar"></div>
+      <div class="hades-inner">
+
+        <!-- Helm of Darkness SVG -->
+        <svg class="hades-helm" width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Helm body -->
+          <path d="M15,60 C15,35 25,18 45,14 C65,18 75,35 75,60 L68,60 C68,38 58,24 45,20 C32,24 22,38 22,60Z"
+                fill="none" stroke="rgba(167,100,255,.85)" stroke-width="1.5"/>
+          <!-- Cheek guards -->
+          <path d="M22,60 L14,75 L22,78 L28,65Z" fill="rgba(107,33,168,.35)" stroke="rgba(167,100,255,.6)" stroke-width="1"/>
+          <path d="M68,60 L76,75 L68,78 L62,65Z" fill="rgba(107,33,168,.35)" stroke="rgba(167,100,255,.6)" stroke-width="1"/>
+          <!-- Visor slits -->
+          <line x1="24" y1="52" x2="41" y2="52" stroke="rgba(167,100,255,.7)" stroke-width="1.5"/>
+          <line x1="24" y1="57" x2="39" y2="57" stroke="rgba(167,100,255,.5)" stroke-width="1"/>
+          <line x1="49" y1="52" x2="66" y2="52" stroke="rgba(167,100,255,.7)" stroke-width="1.5"/>
+          <line x1="51" y1="57" x2="66" y2="57" stroke="rgba(167,100,255,.5)" stroke-width="1"/>
+          <!-- Crown plumes -->
+          <path d="M30,18 C28,10 22,5 18,2" stroke="rgba(167,100,255,.8)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M45,14 L45,2" stroke="rgba(167,100,255,.9)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M60,18 C62,10 68,5 72,2" stroke="rgba(167,100,255,.8)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Plume tips -->
+          <circle cx="18" cy="2" r="2" fill="rgba(167,100,255,.9)"/>
+          <circle cx="45" cy="2" r="2.5" fill="rgba(147,51,234,1)"/>
+          <circle cx="72" cy="2" r="2" fill="rgba(167,100,255,.9)"/>
+          <!-- Chin bar -->
+          <path d="M28,72 C35,80 55,80 62,72" fill="none" stroke="rgba(167,100,255,.5)" stroke-width="1"/>
+          <!-- Glow core -->
+          <ellipse cx="45" cy="45" rx="25" ry="28" fill="rgba(107,33,168,.08)"/>
+        </svg>
+
+        <h3 class="hades-name">Hades</h3>
+        <p class="hades-epithet">Lord of the Dead &nbsp;·&nbsp; The Unseen One &nbsp;·&nbsp; The Rich One</p>
+        <div class="hades-rule"></div>
+        <p class="hades-desc">
+          Eldest son of Kronos and Rhea, Hades received dominion over the realm of the
+          dead when the cosmos was divided among the three brothers. Impartial and
+          unyielding — neither cruel nor merciful, only just — he is the keeper of all
+          souls that pass beyond the veil of life. His very name was spoken in hushed
+          tones by mortals, for to name the King of the Dead was to invite his gaze.
+          Yet beneath the fearful epithet lay a sovereign of profound order: none escaped
+          his realm, and none entered before their time.
+        </p>
+        <div class="hades-tags">
+          <span class="hades-tag">Death &amp; the Dead</span>
+          <span class="hades-tag">The Underworld</span>
+          <span class="hades-tag">Hidden Wealth</span>
+          <span class="hades-tag">Sovereignty</span>
+          <span class="hades-tag">Helm of Darkness</span>
+          <span class="hades-tag">Cerberus</span>
+          <span class="hades-tag">Persephone</span>
+        </div>
+
+        <div class="rivers">
+          <p class="rivers-title">The Five Rivers of the Underworld</p>
+          <div class="rivers-grid">
+            <div class="river">
+              <div class="river-name">Styx</div>
+              <div class="river-meaning">River of Hatred &amp; Oaths</div>
+            </div>
+            <div class="river">
+              <div class="river-name">Lethe</div>
+              <div class="river-meaning">River of Oblivion</div>
+            </div>
+            <div class="river">
+              <div class="river-name">Acheron</div>
+              <div class="river-meaning">River of Woe</div>
+            </div>
+            <div class="river">
+              <div class="river-name">Phlegethon</div>
+              <div class="river-meaning">River of Fire</div>
+            </div>
+            <div class="river">
+              <div class="river-name">Cocytus</div>
+              <div class="river-meaning">River of Lamentation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer>
+  <div class="footer-ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+  <div class="footer-text">Mount Olympus &nbsp;·&nbsp; Realm of the Eternal Gods &nbsp;·&nbsp; 2026</div>
+</footer>
+
+<script>
+// ─── God data ──────────────────────────────────────────────────────────────
+const GODS = [
+  {
+    name:'Zeus', epithet:'King of the Gods', icon:'⚡',
+    desc:'Ruler of Olympus and lord of the sky, thunder, and lightning. Upholder of justice, law, and divine order. His word alone can shake the heavens.',
+    tags:['Lightning Bolt','Eagle','Oak Tree','Thunder']
+  },
+  {
+    name:'Hera', epithet:'Queen of Olympus', icon:'👑',
+    desc:'Goddess of marriage, women, and queenship. Regal and proud, she is the eternal guardian of the sacred bond of matrimony — and a formidable force against those who cross her.',
+    tags:['Peacock','Pomegranate','Cow','Diadem']
+  },
+  {
+    name:'Poseidon', epithet:'The Earthshaker', icon:'🔱',
+    desc:'Lord of the seas, earthquakes, and storms. Master of horses, sovereign of every ocean and river. When Poseidon strikes his trident upon the earth, the world trembles.',
+    tags:['Trident','Horse','Dolphin','Bull']
+  },
+  {
+    name:'Demeter', epithet:'Mother of the Harvest', icon:'🌾',
+    desc:'Goddess of grain, agriculture, and the turning of the seasons. Her grief for Persephone brought the first winter; her joy, the fertile spring. Life itself moves to her rhythm.',
+    tags:['Wheat Sheaf','Poppy','Torch','Cornucopia']
+  },
+  {
+    name:'Athena', epithet:'Goddess of Wisdom', icon:'🦉',
+    desc:'Born fully armored from the mind of Zeus. Patron of wisdom, craft, and strategic warfare. Civilizer of heroes and eternal protector of the city that bears her name.',
+    tags:['Owl','Olive Tree','Aegis','Spear & Shield']
+  },
+  {
+    name:'Apollo', epithet:'The Far-Shooter', icon:'☀️',
+    desc:'God of the sun, music, poetry, prophecy, and healing. His silver bow never misses; his lyre can move stones to weep. Voice of the Oracle at Delphi — truth, undisguised.',
+    tags:['Lyre','Laurel','Silver Bow','Sun Chariot']
+  },
+  {
+    name:'Artemis', epithet:'Lady of the Wild', icon:'🌙',
+    desc:'Virgin goddess of the hunt, wilderness, and the moon. Swift, fierce, and unerring with her bow. Protector of young women and every creature of the untamed world.',
+    tags:['Silver Bow','Crescent Moon','Deer','Cypress']
+  },
+  {
+    name:'Ares', epithet:'God of War', icon:'⚔️',
+    desc:'God of war, violence, and the brutal chaos of battle. Neither strategy nor glory — only blood. Feared by all, loved by few, and avoided even by his own father when he could be.',
+    tags:['Spear','Shield','Helmet','Vulture']
+  },
+  {
+    name:'Aphrodite', epithet:'Born of the Sea-Foam', icon:'🌹',
+    desc:'Goddess of love, beauty, desire, and pleasure. Her power spares no one — mortal, god, or Titan. She does not conquer through force, but through something far more absolute.',
+    tags:['Dove','Rose','Myrtle','Golden Apple']
+  },
+  {
+    name:'Hephaestus', epithet:'The Divine Smith', icon:'🔥',
+    desc:'God of fire, the forge, and all craftsmanship. The greatest artisan in all creation — maker of Achilles\' armor, Hermes\' sandals, and the unbreakable chains of Prometheus.',
+    tags:['Hammer','Anvil','Tongs','Volcano']
+  },
+  {
+    name:'Hermes', epithet:'Messenger of the Gods', icon:'🪶',
+    desc:'Swift messenger of Olympus, guide of souls into the underworld, patron of travelers, merchants, heralds, and thieves. The only god who freely crosses every boundary.',
+    tags:['Caduceus','Winged Sandals','Petasos','Tortoise']
+  },
+  {
+    name:'Dionysus', epithet:'The God of Ecstasy', icon:'🍇',
+    desc:'God of wine, festivity, theater, and the liberating madness of the divine. The last god to claim an Olympian throne — his worship swept the ancient world like wildfire.',
+    tags:['Grapevine','Thyrsus','Ivy','Leopard']
+  }
+];
+
+const NUMERALS = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+
+// ─── Render god cards ──────────────────────────────────────────────────────
+function renderGods() {
+  const grid = document.getElementById('godsGrid');
+  GODS.forEach((g, i) => {
+    const card = document.createElement('div');
+    card.className = 'god-card';
+    card.innerHTML = `
+      <span class="card-num">${NUMERALS[i]}</span>
+      <span class="card-icon" role="img" aria-label="${g.name}">${g.icon}</span>
+      <h3 class="card-name">${g.name}</h3>
+      <p class="card-epithet">${g.epithet}</p>
+      <div class="card-rule"></div>
+      <p class="card-desc">${g.desc}</p>
+      <div class="card-tags">${g.tags.map(t=>`<span class="card-tag">${t}</span>`).join('')}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ─── Stars ─────────────────────────────────────────────────────────────────
+function buildStars() {
+  const c = document.getElementById('stars');
+  for (let i = 0; i < 130; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random() * 2.8 + .8;
+    s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${1.4+Math.random()*2.2}s;--delay:${Math.random()*4}s`;
+    c.appendChild(s);
+  }
+}
+
+// ─── Clouds ────────────────────────────────────────────────────────────────
+function buildClouds() {
+  const c = document.getElementById('cloudLayer');
+  for (let i = 0; i < 14; i++) {
+    const cloud = document.createElement('div');
+    cloud.className = 'cloud';
+    const w = 100 + Math.random() * 220;
+    const h = w * (0.35 + Math.random() * 0.15);
+    const top = 10 + Math.random() * 75;
+    const dur = 35 + Math.random() * 55;
+    const delay = -(Math.random() * dur); // spread across the animation
+    const op = 0.55 + Math.random() * 0.38;
+    cloud.style.cssText = `width:${w}px;height:${h}px;top:${top}%;--dur:${dur}s;--delay:${delay}s;--op:${op};border-radius:${h}px`;
+
+    // bumps
+    const b1 = document.createElement('div');
+    const bs1 = h * 1.35;
+    b1.style.cssText = `position:absolute;width:${bs1}px;height:${bs1}px;border-radius:50%;background:#fff;top:${-bs1*.42}px;left:${w*.22}px`;
+    const b2 = document.createElement('div');
+    const bs2 = h * 1.0;
+    b2.style.cssText = `position:absolute;width:${bs2}px;height:${bs2}px;border-radius:50%;background:#fff;top:${-bs2*.32}px;left:${w*.52}px`;
+    cloud.appendChild(b1);
+    cloud.appendChild(b2);
+    c.appendChild(cloud);
+  }
+}
+
+// ─── Embers ────────────────────────────────────────────────────────────────
+function spawnEmber() {
+  const c = document.getElementById('embers');
+  const e = document.createElement('div');
+  e.className = 'ember';
+  const sz = 1.5 + Math.random() * 4.5;
+  const dur = 4 + Math.random() * 9;
+  const drift = (Math.random() - .5) * 220;
+  const isPurple = Math.random() > .45;
+  const col1 = isPurple ? '#c084fc' : '#fb923c';
+  const col2 = isPurple ? '#7e22ce' : '#dc2626';
+  e.style.cssText = `
+    width:${sz}px;height:${sz}px;
+    left:${Math.random()*100}%;
+    bottom:0;
+    background:radial-gradient(circle,${col1},${col2});
+    --dur:${dur}s;
+    --delay:${Math.random()*dur}s;
+    --drift:${drift}px;
+    box-shadow:0 0 ${sz*1.5}px ${col1};
+  `;
+  c.appendChild(e);
+  setTimeout(() => e.remove(), (dur + 1) * 1000);
+}
+
+// ─── Lightning ─────────────────────────────────────────────────────────────
+function flashLightning() {
+  const el = document.getElementById('lightning');
+  el.classList.remove('flash');
+  void el.offsetWidth;
+  el.classList.add('flash');
+  setTimeout(() => schedule(), 9000 + Math.random() * 22000);
+}
+function schedule() { requestAnimationFrame(flashLightning); }
+
+// Zeus hover mini-flash
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('godsGrid').addEventListener('mouseover', e => {
+    const card = e.target.closest('.god-card');
+    if (!card) return;
+    if (card.querySelector('.card-name')?.textContent === 'Zeus') {
+      const el = document.getElementById('lightning');
+      el.classList.remove('flash');
+      void el.offsetWidth;
+      el.style.background = 'rgba(255,255,200,.06)';
+      el.classList.add('flash');
+      setTimeout(() => { el.style.background = ''; }, 350);
+    }
+  });
+});
+
+// ─── Card entrance (IntersectionObserver) ──────────────────────────────────
+function observeCards() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        // stagger by position in grid
+        const cards = [...document.querySelectorAll('.god-card')];
+        const idx = cards.indexOf(en.target);
+        setTimeout(() => en.target.classList.add('visible'), idx * 55);
+        obs.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.god-card').forEach(c => obs.observe(c));
+}
+
+// ─── Init ──────────────────────────────────────────────────────────────────
+renderGods();
+buildStars();
+buildClouds();
+
+// Embers — initial burst then sustain
+for (let i = 0; i < 50; i++) setTimeout(spawnEmber, i * 120);
+setInterval(spawnEmber, 350);
+
+// Lightning
+setTimeout(flashLightning, 2800);
+
+// Card reveal
+observeCards();
+</script>
+</body>
+</html>
