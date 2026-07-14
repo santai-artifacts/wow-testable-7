@@ -47,3 +47,13 @@
 [2026-07-14T16:18:54.574Z] 🔍 Starting workspace verification
 [2026-07-14T16:18:54.575Z] Found 0 tool uses for verification
 [2026-07-14T16:19:47.753Z] 🔌 new client attached, superseding prior
+[2026-07-14T16:21:12.048Z] === AGENT-DAEMON STARTED === | {
+  "pid": 103,
+  "session_id": "069cea8721c9",
+  "user_id": "lgpHMcv7ecWoeDirF0x0gmwIUGACmBVW",
+  "socket": "/tmp/agent-daemon-0aa83e8c-3497-4419-9008-ff6a30012925.sock"
+}
+[2026-07-14T16:21:12.059Z] Starting SDK query loop
+[2026-07-14T16:21:12.341Z] 🎧 daemon listening | {
+  "socket": "/tmp/agent-daemon-0aa83e8c-3497-4419-9008-ff6a30012925.sock"
+}
